@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>BWL 11 Schulaufgabe Training</title>
+<meta name="claude:search" content="Selbstlerneinheit mit neun Rechenaufgaben zur BWL-Schulaufgabe der Fachoberschule: Funktionsbereiche, Produktionsfaktoren, Unternehmensziele, internes und externes Rechnungswesen, Vollkostenrechnung. Schüler tragen Zahlen in Schemata ein und lassen sie prüfen. Zum Schluss erzeugt die Seite einen Abgabecode für die Lehrkraft. Läuft auf dem Handy ohne Anmeldung.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: nüchternes Arbeitsblatt auf dem Handy. Petrol als Akzent, Grün/Rot nur für Prüfergebnisse.
+   Layout: eine Spalte, oben Fortschrittsleiste, darunter Aufgabenwahl, eine Aufgabe auf einmal. */
+:root{
+  --bg:#f3f5f6; --surface:#ffffff; --ink:#17232b; --muted:#5a6b75; --line:#d3dce1;
+  --accent:#0b5f7a; --accent-ink:#ffffff; --accent-soft:#e1f0f5;
+  --ok:#17803d; --ok-soft:#e3f4e8; --bad:#b3261e; --bad-soft:#fbe7e5; --warn:#8a5a00; --warn-soft:#fdf1d8;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10181d; --surface:#18232a; --ink:#e6eef2; --muted:#9db0ba; --line:#2f4350;
+    --accent:#5cc0e0; --accent-ink:#06222c; --accent-soft:#163543;
+    --ok:#5fd08a; --ok-soft:#173a26; --bad:#ff8a80; --bad-soft:#40201e; --warn:#f1bf62; --warn-soft:#3d3014; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10181d; --surface:#18232a; --ink:#e6eef2; --muted:#9db0ba; --line:#2f4350;
+  --accent:#5cc0e0; --accent-ink:#06222c; --accent-soft:#163543;
+  --ok:#5fd08a; --ok-soft:#173a26; --bad:#ff8a80; --bad-soft:#40201e; --warn:#f1bf62; --warn-soft:#3d3014; color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.2;text-wrap:balance;margin:0;overflow-wrap:anywhere;hyphens:auto}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-direction:column;gap:6px;padding-top:10px;padding-bottom:10px}
+.bar .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px}
+.brand{font-family:var(--display);font-weight:600;font-size:16px}
+.count{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+.intro h1{font-size:28px;margin-bottom:8px}
+.intro p{margin:8px 0}
+.intro ul{margin:8px 0 8px 20px;padding:0}
+.intro li{margin:4px 0}
+label.nm{display:block;font-weight:500;margin:14px 0 6px}
+input[type=text].nm{width:100%;min-height:46px;font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{font:inherit;font-size:16px;min-height:46px;padding:8px 18px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:500;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;margin:0 -16px;scrollbar-width:thin}
+.chip{flex:0 0 auto;min-width:44px;min-height:44px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-variant-numeric:tabular-nums;font-weight:500;display:flex;align-items:center;justify-content:center;gap:4px}
+.chip.cur{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.chip.done{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+.chip.part{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.tmeta{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.task h2{font-size:24px;margin:2px 0 6px}
+.lead{margin:6px 0 12px}
+.info{border-left:4px solid var(--accent);background:var(--accent-soft);padding:10px 12px;border-radius:0 8px 8px 0;margin:12px 0;font-size:15px}
+.info b.ti{display:block;font-family:var(--display);font-size:15px;margin-bottom:4px}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:7px 6px;vertical-align:middle}
+th{background:var(--bg);text-align:left;font-weight:600;font-size:14px}
+td.r,th.r{text-align:right}
+td .sub{color:var(--muted);font-size:13px;line-height:1.35;margin-top:2px}
+td.fc{width:1%;white-space:nowrap}
+.card{min-width:0}
+.fields{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.fr{display:flex;flex-direction:column;gap:4px}
+.fr > span.l{font-size:15px}
+.fld{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.fld input,.fld select{font:inherit;font-size:16px;min-height:44px;min-width:0;width:140px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.fld select{width:auto;max-width:100%;text-align:left}
+td .fld{gap:4px}
+td .fld input{width:88px;min-height:40px;padding:4px 6px}
+td .fld .mk{width:.9em}
+td:first-child{overflow-wrap:anywhere;hyphens:auto}
+.fld .u{color:var(--muted);font-size:14px;white-space:nowrap}
+.fld .mk{font-weight:700;width:1.2em;text-align:center}
+.fld.ok input,.fld.ok select{border-color:var(--ok);background:var(--ok-soft)}
+.fld.ok .mk{color:var(--ok)}
+.fld.bad input,.fld.bad select{border-color:var(--bad);background:var(--bad-soft)}
+.fld.bad .mk{color:var(--bad)}
+.fld.empty input,.fld.empty select{border-color:var(--warn)}
+.fld.empty .mk{color:var(--warn)}
+details.hint{margin:12px 0;border:1px dashed var(--line);border-radius:8px;padding:8px 12px;font-size:15px}
+details.hint summary{cursor:pointer;font-weight:500;color:var(--accent);min-height:28px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.fb{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:15px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.mid{background:var(--warn-soft);color:var(--warn)}
+.fb.none{background:var(--bad-soft);color:var(--bad)}
+.src{font-size:13px;color:var(--muted);margin:24px 0 40px;overflow-wrap:anywhere}
+.src p{margin:6px 0;padding-left:1.5em;text-indent:-1.5em}
+textarea.code{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);word-break:break-all}
+ul.sum{list-style:none;margin:8px 0;padding:0}
+ul.sum li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+/* Lehrkraft */
+.tbl-t td,.tbl-t th{font-size:13px;padding:5px 6px;text-align:center}
+.tbl-t td:first-child,.tbl-t th:first-child{text-align:left}
+.c-ok{background:var(--ok-soft);color:var(--ok);font-weight:600}
+.c-part{background:var(--warn-soft);color:var(--warn)}
+.c-none{color:var(--muted)}
+tr.clk{cursor:pointer}
+tr.clk:hover td{background:var(--accent-soft)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button{background:transparent;color:var(--accent)}
+.tabs button.on{background:var(--accent);color:var(--accent-ink)}
+.tiny{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <div class="row"><span class="brand">BWL 11 · Schulaufgabe Training</span><span class="count" id="count">0 von 71 richtig</span></div>
+    <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+  </div>
+</header>
+
+<main class="wrap" id="student">
+  <section class="card intro" id="intro">
+    <h1>Selbstlerneinheit zur Schulaufgabe</h1>
+    <p>Sie unterstützen das Rechnungswesen der <b>CreativMöbel AG</b>, einem Möbelhersteller mit höhenverstellbaren Schreibtischen. In neun Aufgaben üben Sie alle Themen der Schulaufgabe.</p>
+    <ul>
+      <li>Dauer: etwa 40 bis 45 Minuten, am Handy und ohne Anmeldung.</li>
+      <li>Benutzen Sie einen Taschenrechner und runden Sie auf zwei Nachkommastellen.</li>
+      <li>„Aufgabe prüfen“ zeigt nur, ob ein Feld stimmt. Die Lösung sehen Sie nicht. Sie dürfen so oft prüfen, wie Sie möchten.</li>
+      <li>Unter „Tipp“ finden Sie Formeln und Denkanstöße.</li>
+      <li>Zum Schluss erzeugt die Seite Ihren Abgabecode für die Lehrkraft.</li>
+    </ul>
+    <label class="nm" for="nm">Ihr Name oder Kürzel</label>
+    <input type="text" class="nm" id="nm" maxlength="40" autocomplete="off" placeholder="z. B. Lena M.">
+    <div class="actions"><button id="go">Los geht’s</button></div>
+    <p class="tiny" id="nmerr" hidden>Bitte tragen Sie zuerst einen Namen oder ein Kürzel ein.</p>
+  </section>
+
+  <div id="work" hidden>
+    <nav class="chips" id="chips" aria-label="Aufgaben"></nav>
+    <section class="card task" id="task"></section>
+  </div>
+
+  <section class="src">
+    <p><b>Quellen</b></p>
+    <p>Staatsinstitut für Schulqualität und Bildungsforschung. (o. J.). <i>LehrplanPLUS Fachoberschule: Betriebswirtschaftslehre 11</i>. https://www.lehrplanplus.bayern.de/fachlehrplan/fos/11/betriebswirtschaftslehre (abgerufen am 08.12.2026)</p>
+    <p>Fabi-Trainer 2027, Falb (2017) und Speth, Hug, Kaier &amp; Waltermann (2019), wie in den BWL-Wikis der Klasse angegeben. Alle Zahlen und Namen sind frei erfunden.</p>
+  </section>
+</main>
+
+<main class="wrap" id="teacher" hidden>
+  <section class="card" id="tgate">
+    <h1 style="font-size:26px">Auswertung für die Lehrkraft</h1>
+    <label class="nm" for="pin">Lehrer-PIN</label>
+    <input type="text" class="nm" id="pin" autocomplete="off" inputmode="text">
+    <div class="actions"><button id="pinok">Öffnen</button></div>
+    <p class="tiny" id="pinerr" hidden>PIN stimmt nicht.</p>
+    <p class="tiny">Die PIN hält nur neugierige Blicke ab. Sie schützt die Lösungen nicht vor jemandem, der den Seitenquelltext liest.</p>
+  </section>
+  <div id="tmain" hidden>
+    <div class="tabs" role="tablist">
+      <button id="tb1" class="on">Codes auswerten</button>
+      <button id="tb2" class="ghost">Musterlösung</button>
+      <button id="tb3" class="ghost">Ablauf</button>
+    </div>
+    <section class="card" id="tp1">
+      <h2 style="font-size:22px">Abgabecodes einfügen</h2>
+      <p class="tiny">Kopieren Sie die Codes aus dem Teams-Kanal oder -Chat hier hinein, ein Code pro Zeile oder alles auf einmal. Die Seite findet die Codes selbst.</p>
+      <textarea class="code" id="codes" placeholder="BWL11-…"></textarea>
+      <div class="actions"><button id="eval">Auswerten</button><button class="ghost" id="csv">Tabelle als CSV kopieren</button></div>
+      <div id="tres"></div>
+    </section>
+    <section class="card" id="tp2" hidden></section>
+    <section class="card" id="tp3" hidden></section>
+  </div>
+</main>
+
+<script id="content" type="application/json">{"tasks": [{"id": 1, "title": "Funktionsbereiche", "min": 3, "lead": "Die Vorständin Frau Bauer möchte wissen, in welchen Funktionsbereichen der CreativMöbel AG im Monat September wie viele Kosten entstanden sind.", "blocks": [{"t": "info", "title": "Kurz erklärt", "h": "<b>Grundfunktionen<\/b> sorgen dafür, dass ein Produkt entsteht und verkauft wird: Materialwirtschaft (beschaffen und lagern), Produktion (herstellen) und Absatz (verkaufen).<br><b>Querschnittsfunktionen<\/b> unterstützen alle Bereiche: Unternehmensführung, Personalwirtschaft, Finanzwirtschaft, Rechnungswesen und Controlling."}, {"t": "table", "head": ["Kostenposten im September", "€"], "al": ["l", "r"], "rows": [["Gehälter im Einkauf", "14.200,00"], ["Miete für das Holzlager (Werkstofflager)", "6.800,00"], ["Löhne der Montage", "52.500,00"], ["Wartung der CNC-Fräsen", "9.300,00"], ["Messewerbung", "11.600,00"], ["Frachtkosten für die Auslieferung an Kunden", "8.400,00"], ["Gehälter in Buchhaltung und Controlling", "17.900,00"], ["Stellenanzeigen der Personalabteilung", "7.600,00"], ["Gehälter des Vorstands", "24.000,00"], [{"b": "Gesamtkosten"}, {"b": "152.300,00"}]]}, {"t": "p", "h": "Ordnen Sie jeden Posten gedanklich einem Funktionsbereich zu und tragen Sie die Summen ein."}, {"t": "fields", "rows": [{"l": "Summe Materialwirtschaft", "c": {"f": "t1_mat"}}, {"l": "Summe Produktion", "c": {"f": "t1_prod"}}, {"l": "Summe Absatz", "c": {"f": "t1_abs"}}, {"l": "Summe Querschnittsfunktionen", "c": {"f": "t1_quer"}}, {"l": "Anteil der drei Grundfunktionen an den Gesamtkosten", "c": {"f": "t1_anteil"}}]}, {"t": "hint", "h": "Der Vorstand gehört zu keiner Grundfunktion. Die Summe der vier Bereiche muss die Gesamtkosten ergeben. Anteil in % = Teil ÷ Ganzes × 100, auf zwei Nachkommastellen runden."}]}, {"id": 2, "title": "Produktionsfaktoren", "min": 3, "lead": "Für die Fertigung der höhenverstellbaren Schreibtische setzt die CreativMöbel AG im September folgende Produktionsfaktoren ein.", "blocks": [{"t": "info", "title": "Kurz erklärt", "h": "<b>Elementarfaktoren<\/b> sind: Werkstoffe, Betriebsmittel und ausführende Arbeit.<br><b>Werkstoffe<\/b> sind Rohstoffe (wesentlicher Bestandteil), Hilfsstoffe (Bestandteil, aber unwesentlich), Betriebsstoffe (treiben Maschinen an, gehen nicht ins Produkt) und Fremdbauteile (fertig zugekaufte Teile).<br>Der <b>dispositive Faktor<\/b> ist die planende, leitende und organisierende Arbeit."}, {"t": "table", "head": ["Einsatz im September", "€"], "al": ["l", "r"], "rows": [["Eichenholz-Platten", "28.800,00"], ["Elektrische Hubsäulen (zugekauft, fertig montierbar)", "21.600,00"], ["Schrauben und Beschläge", "2.400,00"], ["Lack", "3.200,00"], ["Schmieröl für die CNC-Fräse", "600,00"], ["Abschreibung der CNC-Fräse", "7.500,00"], ["Löhne der Schreiner an der Montage", "46.000,00"], ["Gehalt des Produktionsleiters (plant und steuert die Fertigung)", "8.200,00"]]}, {"t": "fields", "rows": [{"l": "Summe aller Werkstoffe", "c": {"f": "t2_werk"}}, {"l": "Summe aller Elementarfaktoren", "c": {"f": "t2_elem"}}, {"l": "Summe aller Produktionsfaktoren", "c": {"f": "t2_ges"}}, {"l": "Anteil des dispositiven Faktors an allen Produktionsfaktoren", "c": {"f": "t2_disp"}}]}, {"t": "hint", "h": "Elementarfaktoren = Werkstoffe + Betriebsmittel + ausführende Arbeit. Die Abschreibung gehört zu den Betriebsmitteln."}]}, {"id": 3, "title": "Unternehmensziele und Zielbeziehungen", "min": 4, "lead": "Die CreativMöbel AG hat sich für das Geschäftsjahr drei messbare Ziele gesetzt. Nun liegen die Ist-Werte vor.", "blocks": [{"t": "info", "title": "Kurz erklärt", "h": "<b>Zielerreichungsgrad<\/b> = Ist-Wert ÷ Soll-Wert × 100. Er zeigt in Prozent, wie weit das Ziel erreicht wurde.<br><b>Zielharmonie:<\/b> Wer das eine Ziel erreicht, fördert das andere. <b>Zielkonflikt:<\/b> Das eine Ziel geht auf Kosten des anderen. <b>Zielindifferenz:<\/b> Die Ziele beeinflussen sich nicht."}, {"t": "table", "head": ["Ziel", "Soll", "Ist"], "al": ["l", "r", "r"], "rows": [["Umsatz (ökonomisch, monetär)", "4.800.000 €", "5.040.000 €"], ["Marktanteil (ökonomisch, nicht monetär)", "8,0 %", "7,2 %"], ["CO₂-Ausstoß senken (ökologisch)", "von 1.250 t auf 1.000 t", "auf 1.100 t"]]}, {"t": "fields", "rows": [{"l": "Zielerreichungsgrad Umsatz", "c": {"f": "t3_umsatz"}}, {"l": "Zielerreichungsgrad Marktanteil", "c": {"f": "t3_markt"}}, {"l": "Zielerreichungsgrad CO₂ (geplante Senkung in t = 100 %)", "c": {"f": "t3_co2"}}]}, {"t": "p", "h": "<b>Maßnahme A:<\/b> Die CreativMöbel AG stellt auf recycelte Spanplatten um. Die Materialkosten steigen um 3,50 € je Schreibtisch, geplant sind 6.000 Schreibtische im Jahr. Der CO₂-Ausstoß sinkt dadurch um 40 t."}, {"t": "fields", "rows": [{"l": "Jährliche Mehrkosten durch Maßnahme A", "c": {"f": "t3_mehr"}}, {"l": "Beziehung zwischen den Zielen Gewinn und CO₂-Senkung (Maßnahme A)", "c": {"f": "t3_a"}}]}, {"t": "p", "h": "<b>Maßnahme B:<\/b> Die Garantie wird von 5 auf 10 Jahre verlängert. Die Kundenzufriedenheit und der Marktanteil steigen."}, {"t": "p", "h": "<b>Maßnahme C:<\/b> Die AG sponsert den örtlichen Sportverein (soziales Ziel). Der CO₂-Ausstoß bleibt davon unberührt."}, {"t": "fields", "rows": [{"l": "Maßnahme B: Kundenzufriedenheit und Marktanteil", "c": {"f": "t3_b"}}, {"l": "Maßnahme C: soziales Ziel und CO₂-Senkung", "c": {"f": "t3_c"}}]}, {"t": "hint", "h": "Beim CO₂-Ziel zählt die Senkung: geplant sind 250 t, erreicht wurden 150 t. Mehrkosten = Mehrkosten je Stück × Menge."}]}, {"id": 4, "title": "Internes und externes Rechnungswesen", "min": 4, "lead": "Die Finanzbuchhaltung (externes Rechnungswesen) weist für das Jahr ein Gesamtergebnis aus. Die Kosten- und Leistungsrechnung (internes Rechnungswesen) interessiert sich nur für das Betriebsergebnis.", "blocks": [{"t": "info", "title": "Kurz erklärt", "h": "<b>Gesamtergebnis<\/b> = Erträge − Aufwendungen (für Finanzamt, Banken, Aktionäre). <b>Betriebsergebnis<\/b> = Leistungen − Kosten (für die Unternehmensleitung).<br><b>Anderskosten<\/b> sind Kosten, die in der KLR mit einem anderen Betrag angesetzt werden als der Aufwand in der Buchhaltung, zum Beispiel die kalkulatorische statt der bilanziellen Abschreibung."}, {"t": "table", "head": ["Daten des Jahres", "€"], "al": ["l", "r"], "rows": [["Umsatzerlöse (Leistung)", "1.860.000,00"], ["Zinserträge aus nicht betriebsnotwendigen Wertpapieren", "14.500,00"], ["Aufwendungen insgesamt", "1.642.300,00"], ["  darin: bilanzielle Abschreibungen", "96.000,00"], ["Kalkulatorische Abschreibungen (vom Wiederbeschaffungswert)", "118.000,00"]]}, {"t": "p", "h": "Alle übrigen Aufwendungen entsprechen den Kosten. Die Zinserträge haben mit der Möbelfertigung nichts zu tun."}, {"t": "fields", "rows": [{"l": "Gesamtergebnis der Finanzbuchhaltung", "c": {"f": "t4_ge"}}, {"l": "Ergebnis nach Abzug des betriebsfremden Ertrags", "c": {"f": "t4_zw"}}, {"l": "Art der Kosten: kalkulatorische Abschreibung", "c": {"f": "t4_art"}}, {"l": "Mehrkosten der kalkulatorischen gegenüber der bilanziellen Abschreibung", "c": {"f": "t4_diff"}}, {"l": "Betriebsergebnis", "c": {"f": "t4_be"}}, {"l": "Kontrolle: Kosten der KLR insgesamt (Betriebsergebnis = Leistung − Kosten)", "c": {"f": "t4_k"}}]}, {"t": "hint", "h": "Wird in der KLR mehr abgeschrieben als in der Buchhaltung, sinken die Kosten nicht, sondern sie steigen. Das Betriebsergebnis fällt dann niedriger aus als das bereinigte Gesamtergebnis."}]}, {"id": 5, "title": "Kostenartenrechnung", "min": 3, "lead": "Das Rechnungswesen gliedert die Kosten des Monats nach der Zurechenbarkeit auf die Kostenträger, also auf die einzelnen Schreibtische.", "blocks": [{"t": "info", "title": "Kurz erklärt", "h": "<b>Einzelkosten<\/b> lassen sich einem Produkt direkt zuordnen (Fertigungsmaterial, Fertigungslöhne). <b>Sondereinzelkosten<\/b> sind Einzelkosten, die nur für bestimmte Aufträge entstehen (der Fertigung oder des Vertriebs). <b>Gemeinkosten<\/b> entstehen für alle Produkte gemeinsam.<br>Selbstkosten = Einzelkosten + Sondereinzelkosten + Gemeinkosten."}, {"t": "table", "head": ["Kostenart im September", "€"], "al": ["l", "r"], "rows": [["Fertigungsmaterial (Holz, Hubsäulen)", "148.000,00"], ["Fertigungslöhne", "62.000,00"], ["Spezialschablone für einen Sonderauftrag (Fertigung)", "3.400,00"], ["Sonderverpackung für den Auftrag eines Gymnasiums (Vertrieb)", "1.900,00"], ["Stromkosten", "8.900,00"], ["Heizkosten", "4.200,00"], ["Gehälter der Verwaltung", "31.500,00"], ["Schmierstoffe", "2.600,00"], ["Werbung", "11.600,00"]]}, {"t": "fields", "rows": [{"l": "Summe der Einzelkosten (ohne Sondereinzelkosten)", "c": {"f": "t5_ek"}}, {"l": "Summe der Sondereinzelkosten (Fertigung und Vertrieb)", "c": {"f": "t5_sek"}}, {"l": "Summe der Gemeinkosten", "c": {"f": "t5_gk"}}, {"l": "Selbstkosten insgesamt", "c": {"f": "t5_sk"}}, {"l": "Anteil der Gemeinkosten an den Selbstkosten", "c": {"f": "t5_anteil"}}]}, {"t": "hint", "h": "Hilfsstoffe und Betriebsstoffe wie Schmierstoffe werden nicht einzeln einem Schreibtisch zugerechnet. Prüfen Sie am Ende: Einzelkosten + Sondereinzelkosten + Gemeinkosten müssen die Summe aller Posten ergeben."}]}, {"id": 6, "title": "Kostenstellenrechnung (mehrstufiger BAB)", "min": 5, "lead": "Im Zweigwerk wird der Strom in der Hilfskostenstelle Energieversorgung erzeugt. Ihre Kosten werden nach den verbrauchten kWh auf die Hauptkostenstellen umgelegt.", "blocks": [{"t": "info", "title": "Kurz erklärt", "h": "Der <b>BAB<\/b> verteilt die Gemeinkosten auf die Kostenstellen. Die Kosten einer <b>Hilfskostenstelle<\/b> werden dabei mit einem Schlüssel (hier kWh) auf die Hauptkostenstellen <b>umgelegt<\/b>.<br><b>Zuschlagssatz<\/b> = Gemeinkosten ÷ Zuschlagsbasis × 100. Die Fertigung II ist in lohnabhängige Kosten (Rest-FGK, Basis: Fertigungslöhne) und maschinenabhängige Kosten (Basis: Maschinenlaufzeit) geteilt."}, {"t": "p", "h": "Gemeinkosten der Hilfskostenstelle Energieversorgung: <b>8.400,00 €<\/b>."}, {"t": "fields", "rows": [{"l": "Verrechnungssatz der Energieversorgung", "c": {"f": "t6_satz"}}]}, {"t": "table", "head": ["Hauptkostenstelle", "GK vor Umlage (€)", "Verbrauch (kWh)", "Summe nach Umlage (€)"], "al": ["l", "r", "r", "r"], "stack": true, "sublabels": true, "rows": [["Material", "38.200,00", "1.200", {"f": "t6_s1"}], ["Fertigung I (Zuschnitt)", "71.800,00", "6.000", {"f": "t6_s2"}], ["Fertigung II lohnabhängig", "29.400,00", "1.800", {"f": "t6_s3"}], ["Fertigung II maschinenabhängig", "118.600,00", "12.000", {"f": "t6_s4"}], ["Verwaltung/Vertrieb", "96.500,00", "3.000", {"f": "t6_s5"}]]}, {"t": "p", "h": "Berechnen Sie nun die Ist-Zuschlagssätze."}, {"t": "table", "head": ["Zuschlagssatz", "Basis", "Satz"], "al": ["l", "r", "r"], "stack": true, "rows": [["Materialgemeinkosten (MGK)", "Fertigungsmaterial 386.200,00 €", {"f": "t6_z1"}], ["Fertigungsgemeinkosten I (FGK I)", "Fertigungslöhne I 36.950,00 €", {"f": "t6_z2"}], ["Rest-FGK II (lohnabhängig)", "Fertigungslöhne II 42.900,00 €", {"f": "t6_z3"}]]}, {"t": "hint", "h": "Verrechnungssatz = Kosten der Hilfskostenstelle ÷ Summe aller kWh. Umlage je Stelle = kWh × Verrechnungssatz. Rechnen Sie die Umlage zu den Gemeinkosten der Stelle dazu. Kontrolle: Die Summen müssen zusammen 362.900,00 € ergeben."}]}, {"id": 7, "title": "Maschinenstundensatz", "min": 5, "lead": "Die neue CNC-Fräse der Fertigung II soll mit einem Maschinenstundensatz kalkuliert werden.", "blocks": [{"t": "info", "title": "Kurz erklärt", "h": "<b>Maschinenstundensatz<\/b> = monatliche Maschinenkosten ÷ Maschinenlaufzeit je Monat.<br>Die <b>kalkulatorische Abschreibung<\/b> rechnet vom Wiederbeschaffungswert (Anschaffungskosten × Preisindex ÷ 100). Die <b>kalkulatorischen Zinsen<\/b> rechnen auf das durchschnittlich gebundene Kapital (Anschaffungskosten ÷ 2). Die Laufzeit ist die Betriebszeit ohne Ruhezeit."}, {"t": "table", "head": ["Daten der Maschine", "Wert"], "al": ["l", "r"], "rows": [["Anschaffungskosten", "1.620.000,00 €"], ["Preisindex", "105,0"], ["Nutzungsdauer", "9 Jahre"], ["Kalkulatorischer Zinssatz", "5,0 % p. a."], ["Platzbedarf / Raumkosten", "36 m² zu 5,00 € je m² und Monat"], ["Energiebedarf / Preis", "36 kWh je Stunde zu 0,25 € je kWh"], ["Energiegrundgebühr", "90,00 € je Monat"], ["Instandhaltung", "4.800,00 € je Monat"], ["Sonstige Maschinenkosten", "1.100,00 € je Monat"], ["Betriebszeit / Ruhezeit", "420 Std. / 40 Std. je Monat"]]}, {"t": "p", "h": "Rechnen Sie je Monat. Die Energie wird nur für die Laufzeit verbraucht."}, {"t": "fields", "rows": [{"l": "Kalkulatorische Abschreibung je Monat", "c": {"f": "t7_afa"}}, {"l": "Kalkulatorische Zinsen je Monat", "c": {"f": "t7_zins"}}, {"l": "Raumkosten je Monat", "c": {"f": "t7_raum"}}, {"l": "Energiekosten je Monat (mit Grundgebühr)", "c": {"f": "t7_en"}}, {"l": "Summe der Maschinenkosten je Monat", "c": {"f": "t7_sum"}}, {"l": "Maschinenlaufzeit je Monat", "c": {"f": "t7_lauf"}}, {"l": "Maschinenstundensatz", "c": {"f": "t7_mss"}}]}, {"t": "hint", "h": "Abschreibung je Monat = Anschaffungskosten × 1,05 ÷ (9 Jahre × 12 Monate). Zinsen je Jahr = Anschaffungskosten ÷ 2 × 5 %, dann durch 12 teilen. Energie = kWh je Stunde × Preis × Laufzeit + Grundgebühr."}]}, {"id": 8, "title": "Angebotskalkulation (Kostenträgerstückrechnung)", "min": 8, "lead": "Ein Gymnasium fragt einen höhenverstellbaren Schreibtisch an. Die CreativMöbel AG kalkuliert den Angebotspreis je Stück mit Normal-Zuschlagssätzen.", "blocks": [{"t": "info", "title": "Kurz erklärt", "h": "Bis zum vorläufigen Verkaufspreis rechnen Sie von oben nach unten (Zuschläge auf die jeweilige Basis). Danach rechnen Sie <b>im Hundert<\/b>: Provision und Skonto sind Prozente vom Zielverkaufspreis, der Rabatt ist ein Prozentsatz vom Angebotspreis.<br>Beispiel: Sind Provision 5 % und Skonto 2 %, entspricht der vorläufige Verkaufspreis 93 % des Zielverkaufspreises."}, {"t": "table", "head": ["Position", "Rechnung", "€"], "al": ["l", "l", "r"], "stack": true, "rows": [["Fertigungsmaterial", "", "240,00"], ["+ Materialgemeinkosten", "12 % von FM", {"f": "t8_mgk"}], [{"b": "= Materialkosten"}, "", {"f": "t8_mk"}], ["Fertigungslöhne", "", "85,00"], ["+ Rest-Fertigungsgemeinkosten", "70 % von FL", {"f": "t8_rfgk"}], ["+ Maschinenkosten", "0,75 Std. × 82,00 €/Std.", {"f": "t8_mako"}], ["+ Sondereinzelkosten der Fertigung", "", "12,00"], [{"b": "= Fertigungskosten"}, "", {"f": "t8_fk"}], [{"b": "= Herstellkosten"}, "MK + FK", {"f": "t8_hk"}], ["+ Verwaltungsgemeinkosten", "14 % von HK", {"f": "t8_vw"}], ["+ Vertriebsgemeinkosten", "6 % von HK", {"f": "t8_vt"}], ["+ Sondereinzelkosten des Vertriebs", "", "8,00"], [{"b": "= Selbstkosten"}, "", {"f": "t8_sk"}], ["+ Gewinn", "10 % von SK", {"f": "t8_g"}], [{"b": "= vorläufiger Verkaufspreis"}, "", {"f": "t8_vvp"}], ["+ Vertreterprovision", "5 % vom Zielverkaufspreis", {"f": "t8_prov"}], [{"b": "= Barverkaufspreis"}, "", {"f": "t8_bvp"}], ["+ Kundenskonto", "2 % vom Zielverkaufspreis", {"f": "t8_sko"}], [{"b": "= Zielverkaufspreis"}, "", {"f": "t8_zvp"}], ["+ Kundenrabatt", "10 % vom Angebotspreis", {"f": "t8_rab"}], [{"b": "= Angebotspreis (Listenverkaufspreis)"}, "", {"f": "t8_ap"}]]}, {"t": "hint", "h": "Zwischenergebnisse jeweils auf zwei Nachkommastellen runden. Zielverkaufspreis = vorläufiger Verkaufspreis ÷ 93 × 100. Angebotspreis = Zielverkaufspreis ÷ 90 × 100."}]}, {"id": 9, "title": "Kostenträgerzeitrechnung", "min": 6, "lead": "Am Monatsende vergleicht das Rechnungswesen die Normalkosten mit den tatsächlichen Kosten und ermittelt das Ergebnis des Monats. Es gibt keine Sondereinzelkosten.", "blocks": [{"t": "info", "title": "Kurz erklärt", "h": "<b>Normalkosten<\/b> sind geplante Durchschnittswerte (Vorkalkulation), <b>Istkosten<\/b> sind die tatsächlich angefallenen Kosten (Nachkalkulation).<br><b>Kostenüberdeckung:<\/b> Normalkosten &gt; Istkosten. <b>Kostenunterdeckung:<\/b> Normalkosten &lt; Istkosten.<br>Umsatzergebnis = Nettoverkaufserlöse − Normal-Selbstkosten. Betriebsergebnis = Umsatzergebnis + Überdeckung bzw. − Unterdeckung."}, {"t": "p", "h": "Fertigungsmaterial und Fertigungslöhne sind in Vor- und Nachkalkulation gleich. Rechnen Sie zuerst die Normalkosten."}, {"t": "table", "head": ["Position", "Normal-Satz", "Normalkosten (€)"], "al": ["l", "l", "r"], "stack": true, "rows": [["Fertigungsmaterial", "", "148.000,00"], ["+ Materialgemeinkosten", "12 % von FM", {"f": "t9_mgk"}], ["Fertigungslöhne", "", "62.000,00"], ["+ Rest-FGK (lohnabhängig)", "90 % von FL", {"f": "t9_rf"}], ["+ Maschinenkosten", "380 Std. × 120,00 €/Std.", {"f": "t9_ma"}], [{"b": "= Herstellkosten des Umsatzes"}, "", {"f": "t9_hku"}], ["+ Verwaltungsgemeinkosten", "14 % von HKU", {"f": "t9_vw"}], ["+ Vertriebsgemeinkosten", "6 % von HKU", {"f": "t9_vt"}], [{"b": "= Selbstkosten des Umsatzes (Normal)"}, "", {"f": "t9_sku"}]]}, {"t": "p", "h": "Laut Nachkalkulation betragen die tatsächlichen Selbstkosten des Umsatzes <b>395.500,00 €<\/b>. Die Nettoverkaufserlöse des Monats liegen bei <b>432.000,00 €<\/b>."}, {"t": "fields", "rows": [{"l": "Höhe der Abweichung zwischen Normal- und Ist-Gemeinkosten", "c": {"f": "t9_abw"}}, {"l": "Art der Abweichung", "c": {"f": "t9_art"}}, {"l": "Umsatzergebnis", "c": {"f": "t9_ue"}}, {"l": "Betriebsergebnis", "c": {"f": "t9_be"}}]}, {"t": "hint", "h": "Die Verwaltungs- und Vertriebsgemeinkosten rechnen auf die Herstellkosten des Umsatzes. Probe: Das Betriebsergebnis muss auch Nettoverkaufserlöse − Ist-Selbstkosten ergeben."}]}], "fields": {"t1_mat": {"task": 1, "label": "Summe Materialwirtschaft", "type": "num", "unit": "€", "tol": 0.006}, "t1_prod": {"task": 1, "label": "Summe Produktion", "type": "num", "unit": "€", "tol": 0.006}, "t1_abs": {"task": 1, "label": "Summe Absatz", "type": "num", "unit": "€", "tol": 0.006}, "t1_quer": {"task": 1, "label": "Summe Querschnittsfunktionen", "type": "num", "unit": "€", "tol": 0.006}, "t1_anteil": {"task": 1, "label": "Anteil der Grundfunktionen an den Gesamtkosten", "type": "num", "unit": "%", "tol": 0.011}, "t2_werk": {"task": 2, "label": "Summe aller Werkstoffe", "type": "num", "unit": "€", "tol": 0.006}, "t2_elem": {"task": 2, "label": "Summe aller Elementarfaktoren", "type": "num", "unit": "€", "tol": 0.006}, "t2_ges": {"task": 2, "label": "Summe aller Produktionsfaktoren", "type": "num", "unit": "€", "tol": 0.006}, "t2_disp": {"task": 2, "label": "Anteil des dispositiven Faktors", "type": "num", "unit": "%", "tol": 0.011}, "t3_umsatz": {"task": 3, "label": "Zielerreichungsgrad Umsatz", "type": "num", "unit": "%", "tol": 0.011}, "t3_markt": {"task": 3, "label": "Zielerreichungsgrad Marktanteil", "type": "num", "unit": "%", "tol": 0.011}, "t3_co2": {"task": 3, "label": "Zielerreichungsgrad CO₂ (erreichte ÷ geplante Senkung)", "type": "num", "unit": "%", "tol": 0.011}, "t3_mehr": {"task": 3, "label": "Jährliche Mehrkosten Maßnahme A", "type": "num", "unit": "€", "tol": 0.006}, "t3_a": {"task": 3, "label": "Zielbeziehung Maßnahme A: Gewinn und CO₂-Senkung", "type": "sel", "opts": ["Zielharmonie", "Zielkonflikt", "Zielindifferenz"]}, "t3_b": {"task": 3, "label": "Zielbeziehung Maßnahme B: Kundenzufriedenheit und Marktanteil", "type": "sel", "opts": ["Zielharmonie", "Zielkonflikt", "Zielindifferenz"]}, "t3_c": {"task": 3, "label": "Zielbeziehung Maßnahme C: soziales Ziel und CO₂-Senkung", "type": "sel", "opts": ["Zielharmonie", "Zielkonflikt", "Zielindifferenz"]}, "t4_ge": {"task": 4, "label": "Gesamtergebnis (FiBu)", "type": "num", "unit": "€", "tol": 0.006}, "t4_zw": {"task": 4, "label": "Ergebnis nach Abzug des betriebsfremden Ertrags", "type": "num", "unit": "€", "tol": 0.006}, "t4_art": {"task": 4, "label": "Art der kalkulatorischen Abschreibung", "type": "sel", "opts": ["Grundkosten", "Anderskosten", "Zusatzkosten"]}, "t4_diff": {"task": 4, "label": "Mehrkosten kalkulatorische gegenüber bilanzieller Abschreibung", "type": "num", "unit": "€", "tol": 0.006}, "t4_be": {"task": 4, "label": "Betriebsergebnis", "type": "num", "unit": "€", "tol": 0.006}, "t4_k": {"task": 4, "label": "Kosten der KLR insgesamt", "type": "num", "unit": "€", "tol": 0.006}, "t5_ek": {"task": 5, "label": "Summe Einzelkosten (ohne Sondereinzelkosten)", "type": "num", "unit": "€", "tol": 0.006}, "t5_sek": {"task": 5, "label": "Summe Sondereinzelkosten", "type": "num", "unit": "€", "tol": 0.006}, "t5_gk": {"task": 5, "label": "Summe Gemeinkosten", "type": "num", "unit": "€", "tol": 0.006}, "t5_sk": {"task": 5, "label": "Selbstkosten insgesamt", "type": "num", "unit": "€", "tol": 0.006}, "t5_anteil": {"task": 5, "label": "Anteil Gemeinkosten an den Selbstkosten", "type": "num", "unit": "%", "tol": 0.011}, "t6_s1": {"task": 6, "label": "Summe Gemeinkosten Material", "type": "num", "unit": "€", "tol": 0.006}, "t6_s2": {"task": 6, "label": "Summe Gemeinkosten Fertigung I (Zuschnitt)", "type": "num", "unit": "€", "tol": 0.006}, "t6_s3": {"task": 6, "label": "Summe Gemeinkosten Fertigung II lohnabhängig", "type": "num", "unit": "€", "tol": 0.006}, "t6_s4": {"task": 6, "label": "Summe Gemeinkosten Fertigung II maschinenabhängig", "type": "num", "unit": "€", "tol": 0.006}, "t6_s5": {"task": 6, "label": "Summe Gemeinkosten Verwaltung/Vertrieb", "type": "num", "unit": "€", "tol": 0.006}, "t6_satz": {"task": 6, "label": "Verrechnungssatz Energieversorgung", "type": "num", "unit": "€/kWh", "tol": 0.004}, "t6_z1": {"task": 6, "label": "MGK-Zuschlagssatz", "type": "num", "unit": "%", "tol": 0.011}, "t6_z2": {"task": 6, "label": "FGK-Zuschlagssatz I", "type": "num", "unit": "%", "tol": 0.011}, "t6_z3": {"task": 6, "label": "Rest-FGK-Zuschlagssatz II", "type": "num", "unit": "%", "tol": 0.011}, "t7_afa": {"task": 7, "label": "Kalkulatorische Abschreibung je Monat", "type": "num", "unit": "€", "tol": 0.006}, "t7_zins": {"task": 7, "label": "Kalkulatorische Zinsen je Monat", "type": "num", "unit": "€", "tol": 0.006}, "t7_raum": {"task": 7, "label": "Raumkosten je Monat", "type": "num", "unit": "€", "tol": 0.006}, "t7_en": {"task": 7, "label": "Energiekosten je Monat", "type": "num", "unit": "€", "tol": 0.006}, "t7_sum": {"task": 7, "label": "Summe der Maschinenkosten je Monat", "type": "num", "unit": "€", "tol": 0.006}, "t7_lauf": {"task": 7, "label": "Maschinenlaufzeit je Monat", "type": "num", "unit": "Std.", "tol": 0.006}, "t7_mss": {"task": 7, "label": "Maschinenstundensatz", "type": "num", "unit": "€/Std.", "tol": 0.006}, "t8_mgk": {"task": 8, "label": "Materialgemeinkosten", "type": "num", "unit": "€", "tol": 0.03}, "t8_mk": {"task": 8, "label": "Materialkosten", "type": "num", "unit": "€", "tol": 0.03}, "t8_rfgk": {"task": 8, "label": "Rest-Fertigungsgemeinkosten", "type": "num", "unit": "€", "tol": 0.03}, "t8_mako": {"task": 8, "label": "Maschinenkosten", "type": "num", "unit": "€", "tol": 0.03}, "t8_fk": {"task": 8, "label": "Fertigungskosten", "type": "num", "unit": "€", "tol": 0.03}, "t8_hk": {"task": 8, "label": "Herstellkosten", "type": "num", "unit": "€", "tol": 0.03}, "t8_vw": {"task": 8, "label": "Verwaltungsgemeinkosten", "type": "num", "unit": "€", "tol": 0.03}, "t8_vt": {"task": 8, "label": "Vertriebsgemeinkosten", "type": "num", "unit": "€", "tol": 0.03}, "t8_sk": {"task": 8, "label": "Selbstkosten", "type": "num", "unit": "€", "tol": 0.03}, "t8_g": {"task": 8, "label": "Gewinn", "type": "num", "unit": "€", "tol": 0.03}, "t8_vvp": {"task": 8, "label": "vorläufiger Verkaufspreis", "type": "num", "unit": "€", "tol": 0.03}, "t8_prov": {"task": 8, "label": "Vertreterprovision", "type": "num", "unit": "€", "tol": 0.03}, "t8_bvp": {"task": 8, "label": "Barverkaufspreis", "type": "num", "unit": "€", "tol": 0.03}, "t8_sko": {"task": 8, "label": "Kundenskonto", "type": "num", "unit": "€", "tol": 0.03}, "t8_zvp": {"task": 8, "label": "Zielverkaufspreis", "type": "num", "unit": "€", "tol": 0.03}, "t8_rab": {"task": 8, "label": "Kundenrabatt", "type": "num", "unit": "€", "tol": 0.03}, "t8_ap": {"task": 8, "label": "Angebotspreis", "type": "num", "unit": "€", "tol": 0.03}, "t9_mgk": {"task": 9, "label": "Normal-Materialgemeinkosten", "type": "num", "unit": "€", "tol": 0.03}, "t9_rf": {"task": 9, "label": "Normal-Rest-FGK", "type": "num", "unit": "€", "tol": 0.03}, "t9_ma": {"task": 9, "label": "Normal-Maschinenkosten", "type": "num", "unit": "€", "tol": 0.03}, "t9_hku": {"task": 9, "label": "Normal-Herstellkosten des Umsatzes", "type": "num", "unit": "€", "tol": 0.03}, "t9_vw": {"task": 9, "label": "Normal-Verwaltungsgemeinkosten", "type": "num", "unit": "€", "tol": 0.03}, "t9_vt": {"task": 9, "label": "Normal-Vertriebsgemeinkosten", "type": "num", "unit": "€", "tol": 0.03}, "t9_sku": {"task": 9, "label": "Selbstkosten des Umsatzes (Normal)", "type": "num", "unit": "€", "tol": 0.03}, "t9_abw": {"task": 9, "label": "Höhe der Kostenüber-/unterdeckung", "type": "num", "unit": "€", "tol": 0.03}, "t9_art": {"task": 9, "label": "Art der Abweichung", "type": "sel", "opts": ["Kostenüberdeckung", "Kostenunterdeckung"]}, "t9_ue": {"task": 9, "label": "Umsatzergebnis", "type": "num", "unit": "€", "tol": 0.03}, "t9_be": {"task": 9, "label": "Betriebsergebnis", "type": "num", "unit": "€", "tol": 0.03}}, "order": ["t1_mat", "t1_prod", "t1_abs", "t1_quer", "t1_anteil", "t2_werk", "t2_elem", "t2_ges", "t2_disp", "t3_umsatz", "t3_markt", "t3_co2", "t3_mehr", "t3_a", "t3_b", "t3_c", "t4_ge", "t4_zw", "t4_art", "t4_diff", "t4_be", "t4_k", "t5_ek", "t5_sek", "t5_gk", "t5_sk", "t5_anteil", "t6_s1", "t6_s2", "t6_s3", "t6_s4", "t6_s5", "t6_satz", "t6_z1", "t6_z2", "t6_z3", "t7_afa", "t7_zins", "t7_raum", "t7_en", "t7_sum", "t7_lauf", "t7_mss", "t8_mgk", "t8_mk", "t8_rfgk", "t8_mako", "t8_fk", "t8_hk", "t8_vw", "t8_vt", "t8_sk", "t8_g", "t8_vvp", "t8_prov", "t8_bvp", "t8_sko", "t8_zvp", "t8_rab", "t8_ap", "t9_mgk", "t9_rf", "t9_ma", "t9_hku", "t9_vw", "t9_vt", "t9_sku", "t9_abw", "t9_art", "t9_ue", "t9_be"]}</script>
+<script>
+(function(){
+"use strict";
+var TEACHER_PIN="lehrer11";
+var C=JSON.parse(document.getElementById("content").textContent);
+function dec(b){return decodeURIComponent(escape(atob(b)));}
+var KEY=JSON.parse(dec("eyJ0MV9tYXQiOiAiMjEwMDAiLCAidDFfcHJvZCI6ICI2MTgwMCIsICJ0MV9hYnMiOiAiMjAwMDAiLCAidDFfcXVlciI6ICI0OTUwMCIsICJ0MV9hbnRlaWwiOiAiNjcuNTAiLCAidDJfd2VyayI6ICI1NjYwMCIsICJ0Ml9lbGVtIjogIjExMDEwMCIsICJ0Ml9nZXMiOiAiMTE4MzAwIiwgInQyX2Rpc3AiOiAiNi45MyIsICJ0M191bXNhdHoiOiAiMTA1IiwgInQzX21hcmt0IjogIjkwIiwgInQzX2NvMiI6ICI2MCIsICJ0M19tZWhyIjogIjIxMDAwIiwgInQzX2EiOiAiWmllbGtvbmZsaWt0IiwgInQzX2IiOiAiWmllbGhhcm1vbmllIiwgInQzX2MiOiAiWmllbGluZGlmZmVyZW56IiwgInQ0X2dlIjogIjIzMjIwMCIsICJ0NF96dyI6ICIyMTc3MDAiLCAidDRfYXJ0IjogIkFuZGVyc2tvc3RlbiIsICJ0NF9kaWZmIjogIjIyMDAwIiwgInQ0X2JlIjogIjE5NTcwMCIsICJ0NF9rIjogIjE2NjQzMDAiLCAidDVfZWsiOiAiMjEwMDAwIiwgInQ1X3NlayI6ICI1MzAwIiwgInQ1X2drIjogIjU4ODAwIiwgInQ1X3NrIjogIjI3NDEwMCIsICJ0NV9hbnRlaWwiOiAiMjEuNDUiLCAidDZfczEiOiAiMzg2MjAuMDAiLCAidDZfczIiOiAiNzM5MDAuMDAiLCAidDZfczMiOiAiMzAwMzAuMDAiLCAidDZfczQiOiAiMTIyODAwLjAwIiwgInQ2X3M1IjogIjk3NTUwLjAwIiwgInQ2X3NhdHoiOiAiMC4zNSIsICJ0Nl96MSI6ICIxMCIsICJ0Nl96MiI6ICIyMDAiLCAidDZfejMiOiAiNzAiLCAidDdfYWZhIjogIjE1NzUwLjAwIiwgInQ3X3ppbnMiOiAiMzM3NS4wMCIsICJ0N19yYXVtIjogIjE4MCIsICJ0N19lbiI6ICIzNTEwLjAwIiwgInQ3X3N1bSI6ICIyODcxNS4wMCIsICJ0N19sYXVmIjogIjM4MCIsICJ0N19tc3MiOiAiNzUuNTciLCAidDhfbWdrIjogIjI4LjgwIiwgInQ4X21rIjogIjI2OC44MCIsICJ0OF9yZmdrIjogIjU5LjUwIiwgInQ4X21ha28iOiAiNjEuNTAiLCAidDhfZmsiOiAiMjE4LjAwIiwgInQ4X2hrIjogIjQ4Ni44MCIsICJ0OF92dyI6ICI2OC4xNSIsICJ0OF92dCI6ICIyOS4yMSIsICJ0OF9zayI6ICI1OTIuMTYiLCAidDhfZyI6ICI1OS4yMiIsICJ0OF92dnAiOiAiNjUxLjM4IiwgInQ4X3Byb3YiOiAiMzUuMDIiLCAidDhfYnZwIjogIjY4Ni40MCIsICJ0OF9za28iOiAiMTQuMDEiLCAidDhfenZwIjogIjcwMC40MSIsICJ0OF9yYWIiOiAiNzcuODIiLCAidDhfYXAiOiAiNzc4LjIzIiwgInQ5X21nayI6ICIxNzc2MC4wMCIsICJ0OV9yZiI6ICI1NTgwMC4wIiwgInQ5X21hIjogIjQ1NjAwIiwgInQ5X2hrdSI6ICIzMjkxNjAuMDAiLCAidDlfdnciOiAiNDYwODIuNDAwMCIsICJ0OV92dCI6ICIxOTc0OS42MDAwIiwgInQ5X3NrdSI6ICIzOTQ5OTIuMDAwMCIsICJ0OV9hYnciOiAiNTA4LjAwMDAiLCAidDlfYXJ0IjogIktvc3RlbnVudGVyZGVja3VuZyIsICJ0OV91ZSI6ICIzNzAwOC4wMDAwIiwgInQ5X2JlIjogIjM2NTAwLjAwMDAifQ=="));
+var ORDER=C.order, FIELDS=C.fields, TASKS=C.tasks, NF=ORDER.length;
+var STORE="bwl11-selbstlern-v1";
+var S={name:"",start:0,vals:{},att:{},res:{},cur:0};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function $(id){return document.getElementById(id);}
+
+/* ---------- Speicher (nur Komfort, darf fehlen) ---------- */
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S));}catch(e){}}
+function load(){try{var s=localStorage.getItem(STORE);if(s){var o=JSON.parse(s);if(o&&o.vals){S=o;}}}catch(e){}}
+
+/* ---------- Zahlen ---------- */
+function parseNum(s){
+  if(s==null)return NaN; s=String(s).trim(); if(!s)return NaN;
+  s=s.replace(/[^0-9,.\-]/g,"");
+  if(!s||s==="-")return NaN;
+  if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".");}
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,"");}
+  var n=parseFloat(s); return isNaN(n)?NaN:n;
+}
+function check(fid,val){
+  var f=FIELDS[fid], k=KEY[fid];
+  if(val==null||String(val).trim()==="")return "empty";
+  if(f.type==="sel")return val===k?"ok":"bad";
+  var n=parseNum(val); if(isNaN(n))return "bad";
+  return Math.abs(n-parseFloat(k))<=f.tol?"ok":"bad";
+}
+
+/* ---------- Aufgaben ---------- */
+function taskFields(t){return ORDER.filter(function(f){return FIELDS[f].task===t.id;});}
+function taskStatus(t){
+  var fs=taskFields(t), ok=0, chk=0;
+  fs.forEach(function(f){var r=S.res[f]; if(r==="ok")ok++; if(r)chk++;});
+  if(ok===fs.length)return "done"; if(ok>0||chk>0)return "part"; return "";
+}
+function totalOk(){var n=0;ORDER.forEach(function(f){if(S.res[f]==="ok")n++;});return n;}
+function updateBar(){
+  var n=totalOk(); $("count").textContent=n+" von "+NF+" richtig";
+  $("meter").style.width=(100*n/NF)+"%";
+}
+function renderChips(){
+  var h="";
+  TASKS.forEach(function(t,i){
+    var st=taskStatus(t), cls="chip"+(st?" "+st:"")+(S.cur===i+1?" cur":"");
+    h+='<button class="'+cls+'" data-t="'+(i+1)+'" aria-label="Aufgabe '+t.id+(st==="done"?", fertig":st==="part"?", angefangen":"")+'">'+t.id+(st==="done"?" ✓":"")+'</button>';
+  });
+  h+='<button class="chip'+(S.cur===10?" cur":"")+'" data-t="10" aria-label="Abgabe">Abgabe</button>';
+  $("chips").innerHTML=h;
+}
+function fieldHTML(fid,inTable){
+  var f=FIELDS[fid], v=S.vals[fid]||"", r=S.res[fid]||"", cls="fld"+(r?" "+r:"");
+  var mk=r==="ok"?"✓":r==="bad"?"✗":r==="empty"?"…":"";
+  var lab=esc(f.label), inner;
+  if(f.type==="sel"){
+    inner='<select id="f_'+fid+'" data-f="'+fid+'" aria-label="'+lab+'"><option value="">wählen</option>'+
+      f.opts.map(function(o){return '<option'+(o===v?" selected":"")+'>'+esc(o)+'</option>';}).join("")+'</select>';
+  } else {
+    inner='<input id="f_'+fid+'" data-f="'+fid+'" type="text" inputmode="decimal" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="'+lab+'" value="'+esc(v)+'">'+
+      (f.unit?'<span class="u">'+esc(f.unit)+'</span>':"");
+  }
+  return '<span class="'+cls+'" id="w_'+fid+'">'+inner+'<span class="mk" aria-hidden="true">'+mk+'</span></span>';
+}
+function cellHTML(c){
+  if(c&&typeof c==="object"){ if(c.f)return fieldHTML(c.f,true); if(c.b)return "<b>"+c.b+"</b>"; }
+  return c==null?"":String(c);
+}
+function blockHTML(b){
+  if(b.t==="p")return '<p>'+b.h+'</p>';
+  if(b.t==="info")return '<div class="info"><b class="ti">'+b.title+'</b>'+b.h+'</div>';
+  if(b.t==="hint")return '<details class="hint"><summary>Tipp</summary><p style="margin:8px 0 0">'+b.h+'</p></details>';
+  if(b.t==="fields"){
+    return '<div class="fields">'+b.rows.map(function(r){
+      return '<div class="fr"><span class="l">'+r.l+'</span>'+fieldHTML(r.c.f)+'</div>';}).join("")+'</div>';
+  }
+  if(b.t==="table"&&b.stack){
+    var last=b.head.length-1, hh='<div class="scroll"><table><thead><tr><th>'+b.head[0]+'</th><th class="r">'+b.head[last]+'</th></tr></thead><tbody>';
+    b.rows.forEach(function(r){
+      var subs=[]; for(var i=1;i<last;i++){ if(r[i]!==""&&r[i]!=null) subs.push((b.sublabels?b.head[i]+': ':"")+cellHTML(r[i])); }
+      hh+='<tr><td>'+cellHTML(r[0])+(subs.length?'<div class="sub">'+subs.join(" · ")+'</div>':"")+'</td><td class="r fc">'+cellHTML(r[last])+'</td></tr>';
+    });
+    return hh+'</tbody></table></div>';
+  }
+  if(b.t==="table"){
+    var al=b.al||[], h='<div class="scroll"><table class="'+(b.cls||"")+'"><thead><tr>'+
+      b.head.map(function(x,i){return '<th class="'+(al[i]==="r"?"r":"")+'">'+x+'</th>';}).join("")+'</tr></thead><tbody>';
+    b.rows.forEach(function(r){
+      h+='<tr>'+r.map(function(c,i){return '<td class="'+(al[i]==="r"?"r":"")+'">'+cellHTML(c)+'</td>';}).join("")+'</tr>';
+    });
+    return h+'</tbody></table></div>';
+  }
+  return "";
+}
+function renderTask(n){
+  S.cur=n; save();
+  var box=$("task");
+  if(n===10){renderAbgabe();renderChips();return;}
+  var t=TASKS[n-1];
+  var h='<div class="tmeta">Aufgabe '+t.id+' von '+TASKS.length+' · ca. '+t.min+' Min.</div><h2>'+t.title+'</h2><p class="lead">'+t.lead+'</p>';
+  t.blocks.forEach(function(b){h+=blockHTML(b);});
+  h+='<div class="fb" id="fb" role="status"></div><div class="actions"><button id="chk">Aufgabe prüfen</button>'+
+     (n>1?'<button class="ghost" id="prev">Zurück</button>':'')+
+     '<button class="ghost" id="next">'+(n<TASKS.length?'Weiter':'Zur Abgabe')+'</button></div>';
+  box.innerHTML=h;
+  renderChips();
+  var chip=document.querySelector('.chip.cur'); if(chip&&chip.scrollIntoView){try{chip.scrollIntoView({inline:"center",block:"nearest"});}catch(e){}}
+  box.querySelectorAll("[data-f]").forEach(function(el){
+    var ev=el.tagName==="SELECT"?"change":"input";
+    el.addEventListener(ev,function(){
+      var fid=el.getAttribute("data-f"); S.vals[fid]=el.value; delete S.res[fid];
+      var w=$("w_"+fid); w.className="fld"; w.querySelector(".mk").textContent="";
+      if(!S.start)S.start=Date.now(); save(); renderChips(); updateBar();
+    });
+  });
+  $("chk").addEventListener("click",function(){doCheck(t);});
+  if($("prev"))$("prev").addEventListener("click",function(){go(n-1);});
+  $("next").addEventListener("click",function(){go(n+1);});
+}
+function go(n){renderTask(n); window.scrollTo(0,0);}
+function doCheck(t){
+  var fs=taskFields(t), ok=0, bad=0, emp=0;
+  fs.forEach(function(fid){
+    var r=check(fid,S.vals[fid]); S.res[fid]=r;
+    var w=$("w_"+fid); w.className="fld "+r; w.querySelector(".mk").textContent=r==="ok"?"✓":r==="bad"?"✗":"…";
+    if(r==="ok")ok++; else if(r==="bad")bad++; else emp++;
+  });
+  S.att[t.id]=(S.att[t.id]||0)+1; save(); renderChips(); updateBar();
+  var fb=$("fb"), msg, cls;
+  if(ok===fs.length){cls="ok";msg="Alles richtig: "+ok+" von "+fs.length+" Feldern."+(t.id<TASKS.length?" Weiter mit Aufgabe "+(t.id+1)+".":" Sie können jetzt Ihren Abgabecode erstellen.");}
+  else if(ok===0&&emp<fs.length){cls="none";msg="Noch kein Feld stimmt. Lesen Sie den Tipp und prüfen Sie Ihre Rechenwege."+(emp?" "+emp+" Feld(er) sind leer.":"");}
+  else {cls="mid";msg=ok+" von "+fs.length+" Feldern richtig."+(bad?" Rot markierte Felder noch einmal rechnen.":"")+(emp?" Orange markierte Felder sind leer.":"");}
+  fb.className="fb show "+cls; fb.textContent=msg;
+}
+function renderAbgabe(){
+  var h='<h2>Abgabe</h2><p class="lead">Hier sehen Sie, wie weit Sie sind. Sie können auch mit offenen Aufgaben abgeben.</p><ul class="sum">';
+  TASKS.forEach(function(t){
+    var fs=taskFields(t), ok=fs.filter(function(f){return S.res[f]==="ok";}).length;
+    h+='<li><span>Aufgabe '+t.id+' · '+t.title+'</span><b>'+ok+' / '+fs.length+'</b></li>';
+  });
+  h+='</ul><p><b>Gesamt: '+totalOk()+' von '+NF+' Feldern richtig.</b></p>'+
+     '<div class="actions"><button id="mk">Abgabecode erstellen</button></div>'+
+     '<div id="codebox" hidden><p>Kopieren Sie den Code und schicken Sie ihn in den Teams-Kanal oder -Chat der Klasse.</p>'+
+     '<textarea class="code" id="code" readonly></textarea><div class="actions"><button id="cp">Code kopieren</button><button class="ghost" id="bk">Zurück zu den Aufgaben</button></div><p class="tiny" id="cpmsg" role="status"></p></div>';
+  $("task").innerHTML=h;
+  $("mk").addEventListener("click",function(){
+    $("code").value=makeCode(); $("codebox").hidden=false; $("code").focus(); $("code").select();
+  });
+  $("cp").addEventListener("click",function(){
+    var ta=$("code"), m=$("cpmsg"); ta.select();
+    var done=function(){m.textContent="Code kopiert.";};
+    var fail=function(){m.textContent="Kopieren hat nicht geklappt. Tippen Sie lange auf den Text, markieren Sie alles und kopieren Sie von Hand.";};
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(done,function(){try{document.execCommand("copy")?done():fail();}catch(e){fail();}});}
+         else{document.execCommand("copy")?done():fail();} }catch(e){fail();}
+  });
+  $("bk").addEventListener("click",function(){go(1);});
+}
+
+/* ---------- Abgabecode ---------- */
+function b64u(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function unb64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return decodeURIComponent(escape(atob(s)));}
+function clean(s){return String(s==null?"":s).replace(/[|~\r\n]/g," ").trim();}
+function makeCode(){
+  var min=S.start?Math.max(1,Math.round((Date.now()-S.start)/60000)):0;
+  var att=TASKS.map(function(t){return S.att[t.id]||0;}).join(",");
+  var vals=ORDER.map(function(f){return clean(S.vals[f]);}).join("~");
+  return "BWL11-"+b64u(["v1",clean(S.name),min,att,vals].join("|"));
+}
+
+/* ---------- Start ---------- */
+function start(){
+  var n=$("nm").value.trim();
+  if(n.length<2){$("nmerr").hidden=false;$("nm").focus();return;}
+  S.name=n; if(!S.start)S.start=Date.now(); save();
+  $("intro").hidden=true; $("work").hidden=false; renderTask(S.cur&&S.cur>0?S.cur:1); window.scrollTo(0,0);
+}
+$("go").addEventListener("click",start);
+$("nm").addEventListener("keydown",function(e){if(e.key==="Enter")start();});
+$("chips").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(b)go(parseInt(b.getAttribute("data-t"),10));});
+
+/* ---------- Lehrkraft ---------- */
+var ROWS=[];
+function parseCodes(txt){
+  var m=txt.match(/BWL11-[A-Za-z0-9_\-]+/g)||[], out=[], seen={};
+  m.forEach(function(c){
+    if(seen[c])return; seen[c]=1;
+    try{
+      var p=unb64u(c.slice(6)).split("|");
+      if(p[0]!=="v1")return;
+      var vals=(p[4]||"").split("~"); while(vals.length<NF)vals.push("");
+      out.push({name:p[1]||"(ohne Namen)",min:parseInt(p[2],10)||0,att:(p[3]||"").split(",").map(function(x){return parseInt(x,10)||0;}),vals:vals});
+    }catch(e){}
+  });
+  return out;
+}
+function evalRow(r){
+  r.res={}; r.ok=0; r.tok={};
+  ORDER.forEach(function(f,i){
+    var x=check(f,r.vals[i]); r.res[f]=x; if(x==="ok"){r.ok++; var t=FIELDS[f].task; r.tok[t]=(r.tok[t]||0)+1;}
+  });
+  r.tdone=TASKS.filter(function(t){return (r.tok[t.id]||0)===taskFields(t).length;}).length;
+  r.attSum=r.att.reduce(function(a,b){return a+b;},0);
+}
+function renderResults(){
+  var el=$("tres");
+  if(!ROWS.length){el.innerHTML='<p class="tiny">Keine gültigen Codes gefunden.</p>';return;}
+  ROWS.forEach(evalRow);
+  ROWS.sort(function(a,b){return a.name.localeCompare(b.name,"de");});
+  var h='<div class="scroll"><table class="tbl-t"><thead><tr><th>Name</th>'+TASKS.map(function(t){return '<th>'+t.id+'</th>';}).join("")+'<th>Felder</th><th>Versuche</th><th>Min.</th></tr></thead><tbody>';
+  ROWS.forEach(function(r,i){
+    h+='<tr class="clk" data-i="'+i+'"><td>'+esc(r.name)+'</td>';
+    TASKS.forEach(function(t){
+      var tot=taskFields(t).length, ok=r.tok[t.id]||0;
+      h+=ok===tot?'<td class="c-ok">✓</td>':ok>0?'<td class="c-part">'+ok+'/'+tot+'</td>':'<td class="c-none">–</td>';
+    });
+    h+='<td>'+r.ok+'/'+NF+'</td><td>'+r.attSum+'</td><td>'+r.min+'</td></tr>';
+  });
+  h+='<tr><td><b>Alle ✓</b></td>';
+  TASKS.forEach(function(t){
+    var n=ROWS.filter(function(r){return (r.tok[t.id]||0)===taskFields(t).length;}).length;
+    h+='<td><b>'+Math.round(100*n/ROWS.length)+' %</b></td>';
+  });
+  h+='<td></td><td></td><td></td></tr></tbody></table></div>';
+  /* häufigste Fehler */
+  var cnt={}; ROWS.forEach(function(r){ORDER.forEach(function(f){if(r.res[f]==="bad")cnt[f]=(cnt[f]||0)+1;});});
+  var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];}).slice(0,8);
+  if(top.length){
+    h+='<h3 style="font-size:18px;margin:16px 0 6px">Häufigste Fehler</h3><ul class="sum">'+top.map(function(f){
+      return '<li><span>Aufgabe '+FIELDS[f].task+' · '+esc(FIELDS[f].label)+'</span><b>'+cnt[f]+' von '+ROWS.length+'</b></li>';}).join("")+'</ul>';
+  }
+  h+='<p class="tiny">Tippen Sie auf eine Zeile für die Einzelansicht mit allen Eingaben. ✓ heißt: alle Felder der Aufgabe stimmen.</p><div id="tdet"></div>';
+  el.innerHTML=h;
+  el.querySelectorAll("tr.clk").forEach(function(tr){tr.addEventListener("click",function(){showDetail(parseInt(tr.getAttribute("data-i"),10));});});
+}
+function fmtKey(f){var k=KEY[f],F=FIELDS[f]; if(F.type==="sel")return k; var n=parseFloat(k); return n.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+(F.unit?" "+F.unit:"");}
+function showDetail(i){
+  var r=ROWS[i], h='<h3 style="font-size:18px;margin:16px 0 6px">'+esc(r.name)+'</h3>';
+  TASKS.forEach(function(t){
+    h+='<p style="margin:10px 0 4px"><b>Aufgabe '+t.id+' · '+t.title+'</b> <span class="tiny">(Versuche: '+(r.att[t.id-1]||0)+')</span></p><div class="scroll"><table class="tbl-t"><tbody>';
+    taskFields(t).forEach(function(f){
+      var x=r.res[f], v=r.vals[ORDER.indexOf(f)];
+      h+='<tr><td>'+esc(FIELDS[f].label)+'</td><td class="'+(x==="ok"?"c-ok":x==="bad"?"c-part":"c-none")+'">'+(v?esc(v):"leer")+(x==="ok"?" ✓":x==="bad"?" ✗":"")+'</td><td class="tiny">'+(x==="ok"?"":esc(fmtKey(f)))+'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+  });
+  $("tdet").innerHTML=h; $("tdet").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function csvText(){
+  var head=["Name"].concat(TASKS.map(function(t){return "Aufgabe "+t.id;}),["Felder richtig","Versuche","Minuten"]);
+  var lines=[head.join(";")];
+  ROWS.forEach(function(r){lines.push([r.name.replace(/;/g," ")].concat(TASKS.map(function(t){return (r.tok[t.id]||0)+"/"+taskFields(t).length;}),[r.ok+"/"+NF,r.attSum,r.min]).join(";"));});
+  return lines.join("\n");
+}
+function tab(n){
+  [1,2,3].forEach(function(i){$("tp"+i).hidden=i!==n;$("tb"+i).className=i===n?"on":"ghost";});
+}
+function solutionHTML(){
+  var h='<h2 style="font-size:22px">Musterlösung</h2><p class="tiny">Zahlen auf zwei Nachkommastellen gerundet. In den Aufgaben 8 und 9 wird ein Wert bis ±0,03 € als richtig gewertet, sonst ±0,01 (Prozente) bzw. ±0,005.</p>';
+  TASKS.forEach(function(t){
+    h+='<p style="margin:12px 0 4px"><b>Aufgabe '+t.id+' · '+t.title+'</b></p><div class="scroll"><table class="tbl-t"><tbody>'+
+      taskFields(t).map(function(f){return '<tr><td>'+esc(FIELDS[f].label)+'</td><td><b>'+esc(fmtKey(f))+'</b></td></tr>';}).join("")+'</tbody></table></div>';
+  });
+  return h;
+}
+function ablaufHTML(){
+  return '<h2 style="font-size:22px">Ablauf der Stunde (45 Min.)</h2><div class="scroll"><table class="tbl-t"><thead><tr><th>Phase</th><th>Lehrkraft</th><th>Schüler</th></tr></thead><tbody>'+
+   '<tr><td>Einstieg<br>3 Min.</td><td style="text-align:left">Link in Teams teilen, Hinweise zum Prüfen und zum Abgabecode geben</td><td style="text-align:left">Link öffnen, Namen eintragen, Aufgabe 1 starten</td></tr>'+
+   '<tr><td>Selbstarbeit<br>38 Min.</td><td style="text-align:left">Geht durch den Raum, beantwortet Fragen. Verweist auf die Tipps statt Lösungen zu nennen</td><td style="text-align:left">Bearbeiten die Aufgaben 1 bis 9 mit Taschenrechner, nutzen „Prüfen“ und „Tipp“</td></tr>'+
+   '<tr><td>Abgabe<br>4 Min.</td><td style="text-align:left">Sammelt die Codes im Teams-Kanal</td><td style="text-align:left">Erzeugen den Abgabecode und posten ihn</td></tr>'+
+   '<tr><td>Nachbereitung</td><td style="text-align:left">Fügt die Codes unter „Codes auswerten“ ein, liest „Häufigste Fehler“ und plant die Wiederholung</td><td style="text-align:left">Wiederholen offene Aufgaben zu Hause</td></tr>'+
+   '</tbody></table></div><p class="tiny">Wer nicht fertig wird, gibt den Zwischenstand ab und arbeitet zu Hause weiter. Der Fortschritt bleibt im Browser des Handys erhalten.</p>';
+}
+function teacherInit(){
+  $("pinok").addEventListener("click",function(){
+    if($("pin").value.trim()===TEACHER_PIN){$("tgate").hidden=true;$("tmain").hidden=false;$("tp2").innerHTML=solutionHTML();$("tp3").innerHTML=ablaufHTML();}
+    else $("pinerr").hidden=false;
+  });
+  $("tb1").addEventListener("click",function(){tab(1);});
+  $("tb2").addEventListener("click",function(){tab(2);});
+  $("tb3").addEventListener("click",function(){tab(3);});
+  $("eval").addEventListener("click",function(){ROWS=parseCodes($("codes").value);renderResults();});
+  $("csv").addEventListener("click",function(){
+    if(!ROWS.length){ROWS=parseCodes($("codes").value);renderResults();}
+    var t=csvText(); var ok=false;
+    try{navigator.clipboard.writeText(t).then(function(){$("csv").textContent="Kopiert";});ok=true;}catch(e){}
+    if(!ok){$("tres").insertAdjacentHTML("beforeend",'<textarea class="code" readonly>'+esc(t)+'</textarea>');}
+  });
+}
+function route(){
+  var t=location.hash==="#lehrer";
+  $("student").hidden=t; $("teacher").hidden=!t;
+}
+window.addEventListener("hashchange",route);
+
+/* ---------- Init ---------- */
+load(); teacherInit(); route(); updateBar();
+if(S.name){$("nm").value=S.name;}
+window.__bwl={check:check,parseNum:parseNum,makeCode:makeCode,KEY:KEY,ORDER:ORDER,S:function(){return S;},renderTask:renderTask,start:start};
+})();
+</script>
+</body>
+</html>
